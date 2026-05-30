@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9cdf133b41ef8e348de980b51be9ed2d {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position:fixed;bottom:30px;left:30px;z-index:1000;
+     background:white;padding:15px;border-radius:8px;
+     border:2px solid grey;font-size:13px;">
+    <b>교원 부족 위험 학교</b><br>
+    <span style="color:#d32f2f;">&#9679;</span> 고위험 (60% 이상)<br>
+    <span style="color:#e65100;">&#9679;</span> 중위험 (30~60%)<br>
+    <span style="font-size:11px;color:#888;">※ 저위험(30% 미만)은 표시 생략</span>
+</div>
+    
+            <div class="folium-map" id="map_9cdf133b41ef8e348de980b51be9ed2d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9cdf133b41ef8e348de980b51be9ed2d = L.map(
+                "map_9cdf133b41ef8e348de980b51be9ed2d",
+                {
+                    center: [36.4, 128.7],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b315136e097be7d0ac63b9cc81d90b38 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b315136e097be7d0ac63b9cc81d90b38.addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var marker_3e013e53dce150d0395d967597a708ad = L.marker(
+                [35.99845628145561, 129.3503707701668],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_4a27c8859040fe09accba43239970f9e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_24ad1ec2ae4b9ee9a6268e767244da82 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_325d3f9c41721bec85c2b146ee9aa5db = $(`<div id="html_325d3f9c41721bec85c2b146ee9aa5db" style="width: 100.0%; height: 100.0%;"><b>포항제철중학교</b><br>지역: 포항시 남구<br>학교급: 중<br>교원수: 114명<br>학생수: 1766명<br>교원1인당학생수: 15.5명<br><b>부족위험확률: 76%</b></div>`)[0];
+                popup_24ad1ec2ae4b9ee9a6268e767244da82.setContent(html_325d3f9c41721bec85c2b146ee9aa5db);
+            
+        
+
+        marker_3e013e53dce150d0395d967597a708ad.bindPopup(popup_24ad1ec2ae4b9ee9a6268e767244da82)
+        ;
+
+        
+    
+    
+            marker_3e013e53dce150d0395d967597a708ad.bindTooltip(
+                `<div>
+                     포항제철중학교 (76%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3e013e53dce150d0395d967597a708ad.setIcon(icon_4a27c8859040fe09accba43239970f9e);
+            
+    
+            var marker_b61267f8d148ca7c991cafc922a8997a = L.marker(
+                [35.85427649341366, 128.71835660839423],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_e682d101e8b8be814bf87432817e2e5b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f119e8e16770db0ca0d6198b6d2cc97e = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_b07e14c3e8c7310fcce16cdbb5c24656 = $(`<div id="html_b07e14c3e8c7310fcce16cdbb5c24656" style="width: 100.0%; height: 100.0%;"><b>정평초등학교</b><br>지역: 경산시<br>학교급: 초<br>교원수: 64명<br>학생수: 897명<br>교원1인당학생수: 14.0명<br><b>부족위험확률: 30%</b></div>`)[0];
+                popup_f119e8e16770db0ca0d6198b6d2cc97e.setContent(html_b07e14c3e8c7310fcce16cdbb5c24656);
+            
+        
+
+        marker_b61267f8d148ca7c991cafc922a8997a.bindPopup(popup_f119e8e16770db0ca0d6198b6d2cc97e)
+        ;
+
+        
+    
+    
+            marker_b61267f8d148ca7c991cafc922a8997a.bindTooltip(
+                `<div>
+                     정평초등학교 (30%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b61267f8d148ca7c991cafc922a8997a.setIcon(icon_e682d101e8b8be814bf87432817e2e5b);
+            
+    
+            var marker_33cd018ea6c34acfd1b5296aad0d6f46 = L.marker(
+                [35.81865273947166, 128.7119774255655],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_e27e05150a5332df77ce713a2307677c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4bbf9ef64c5e82d1f27afe6462296426 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_8878c2d3075229a5817baff787c55a2c = $(`<div id="html_8878c2d3075229a5817baff787c55a2c" style="width: 100.0%; height: 100.0%;"><b>하주초등학교</b><br>지역: 경산시<br>학교급: 초<br>교원수: 46명<br>학생수: 699명<br>교원1인당학생수: 15.2명<br><b>부족위험확률: 68%</b></div>`)[0];
+                popup_4bbf9ef64c5e82d1f27afe6462296426.setContent(html_8878c2d3075229a5817baff787c55a2c);
+            
+        
+
+        marker_33cd018ea6c34acfd1b5296aad0d6f46.bindPopup(popup_4bbf9ef64c5e82d1f27afe6462296426)
+        ;
+
+        
+    
+    
+            marker_33cd018ea6c34acfd1b5296aad0d6f46.bindTooltip(
+                `<div>
+                     하주초등학교 (68%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_33cd018ea6c34acfd1b5296aad0d6f46.setIcon(icon_e27e05150a5332df77ce713a2307677c);
+            
+    
+            var marker_a55c5d05cc21d15d7c9c78edae0cf827 = L.marker(
+                [35.87616840436087, 129.26260238762035],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_96fb6ba21ba5e3195bd556e0b8943d3e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_09e066ca1dbff66778a37a4cc33bcc01 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_95601237e122dea6a9a6dd4659cad78e = $(`<div id="html_95601237e122dea6a9a6dd4659cad78e" style="width: 100.0%; height: 100.0%;"><b>유림초등학교</b><br>지역: 경주시<br>학교급: 초<br>교원수: 60명<br>학생수: 984명<br>교원1인당학생수: 16.4명<br><b>부족위험확률: 77%</b></div>`)[0];
+                popup_09e066ca1dbff66778a37a4cc33bcc01.setContent(html_95601237e122dea6a9a6dd4659cad78e);
+            
+        
+
+        marker_a55c5d05cc21d15d7c9c78edae0cf827.bindPopup(popup_09e066ca1dbff66778a37a4cc33bcc01)
+        ;
+
+        
+    
+    
+            marker_a55c5d05cc21d15d7c9c78edae0cf827.bindTooltip(
+                `<div>
+                     유림초등학교 (77%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a55c5d05cc21d15d7c9c78edae0cf827.setIcon(icon_96fb6ba21ba5e3195bd556e0b8943d3e);
+            
+    
+            var marker_9afe95a047c4f57bd5292a60cdd697e1 = L.marker(
+                [35.88820297748387, 129.1783265633809],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_3be49eb18edddf0dca5d673ed7d66719 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c8b1eecb193c52240cea94da077c507b = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_8211c1f85d36a0886c0d9966dcb4a931 = $(`<div id="html_8211c1f85d36a0886c0d9966dcb4a931" style="width: 100.0%; height: 100.0%;"><b>황남초등학교</b><br>지역: 경주시<br>학교급: 초<br>교원수: 86명<br>학생수: 1502명<br>교원1인당학생수: 17.5명<br><b>부족위험확률: 49%</b></div>`)[0];
+                popup_c8b1eecb193c52240cea94da077c507b.setContent(html_8211c1f85d36a0886c0d9966dcb4a931);
+            
+        
+
+        marker_9afe95a047c4f57bd5292a60cdd697e1.bindPopup(popup_c8b1eecb193c52240cea94da077c507b)
+        ;
+
+        
+    
+    
+            marker_9afe95a047c4f57bd5292a60cdd697e1.bindTooltip(
+                `<div>
+                     황남초등학교 (49%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9afe95a047c4f57bd5292a60cdd697e1.setIcon(icon_3be49eb18edddf0dca5d673ed7d66719);
+            
+    
+            var marker_6aae99f37f0af4509a35ea1424e691d2 = L.marker(
+                [36.11037177922087, 128.3401209221902],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_adf464dd934ea03feca3bcd47169e56f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_018f80ee9cef53371649d456fd83bc05 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_22cee27b884cbd899846736860216afe = $(`<div id="html_22cee27b884cbd899846736860216afe" style="width: 100.0%; height: 100.0%;"><b>도산초등학교</b><br>지역: 구미시<br>학교급: 초<br>교원수: 43명<br>학생수: 659명<br>교원1인당학생수: 15.3명<br><b>부족위험확률: 85%</b></div>`)[0];
+                popup_018f80ee9cef53371649d456fd83bc05.setContent(html_22cee27b884cbd899846736860216afe);
+            
+        
+
+        marker_6aae99f37f0af4509a35ea1424e691d2.bindPopup(popup_018f80ee9cef53371649d456fd83bc05)
+        ;
+
+        
+    
+    
+            marker_6aae99f37f0af4509a35ea1424e691d2.bindTooltip(
+                `<div>
+                     도산초등학교 (85%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6aae99f37f0af4509a35ea1424e691d2.setIcon(icon_adf464dd934ea03feca3bcd47169e56f);
+            
+    
+            var marker_22e7a0efe7a0096d06e856c26c489ab2 = L.marker(
+                [36.15998953268476, 128.38182796966737],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_a44a090cf1520ac38785e3740d975bf8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc44828f07154de2f404e44f347eaefa = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_3e9a98a26b531d51fb8d495bfdedbb44 = $(`<div id="html_3e9a98a26b531d51fb8d495bfdedbb44" style="width: 100.0%; height: 100.0%;"><b>선주초등학교</b><br>지역: 구미시<br>학교급: 초<br>교원수: 64명<br>학생수: 991명<br>교원1인당학생수: 15.5명<br><b>부족위험확률: 90%</b></div>`)[0];
+                popup_fc44828f07154de2f404e44f347eaefa.setContent(html_3e9a98a26b531d51fb8d495bfdedbb44);
+            
+        
+
+        marker_22e7a0efe7a0096d06e856c26c489ab2.bindPopup(popup_fc44828f07154de2f404e44f347eaefa)
+        ;
+
+        
+    
+    
+            marker_22e7a0efe7a0096d06e856c26c489ab2.bindTooltip(
+                `<div>
+                     선주초등학교 (90%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_22e7a0efe7a0096d06e856c26c489ab2.setIcon(icon_a44a090cf1520ac38785e3740d975bf8);
+            
+    
+            var marker_a1414335f2a9fce8d6993b76bc130883 = L.marker(
+                [36.10344346403808, 128.35088847875352],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_e14a3de215e5abf7e543a993ac3124aa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2254c46797cc44239edba11b01acb18c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_367c3b6132d9400fe6cdce131a1bbff5 = $(`<div id="html_367c3b6132d9400fe6cdce131a1bbff5" style="width: 100.0%; height: 100.0%;"><b>옥계초등학교</b><br>지역: 구미시<br>학교급: 초<br>교원수: 41명<br>학생수: 642명<br>교원1인당학생수: 15.7명<br><b>부족위험확률: 88%</b></div>`)[0];
+                popup_2254c46797cc44239edba11b01acb18c.setContent(html_367c3b6132d9400fe6cdce131a1bbff5);
+            
+        
+
+        marker_a1414335f2a9fce8d6993b76bc130883.bindPopup(popup_2254c46797cc44239edba11b01acb18c)
+        ;
+
+        
+    
+    
+            marker_a1414335f2a9fce8d6993b76bc130883.bindTooltip(
+                `<div>
+                     옥계초등학교 (88%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a1414335f2a9fce8d6993b76bc130883.setIcon(icon_e14a3de215e5abf7e543a993ac3124aa);
+            
+    
+            var marker_0ad8151088b487ab5f42c13c5a914d7a = L.marker(
+                [36.135001100311825, 128.12390585154427],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_192a71805865cf1f85619d52b5ca9471 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d25aa6fcc1752bb28cb402f8b806408c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_80dd76e47d17ca67a59a233e5b8ae1bb = $(`<div id="html_80dd76e47d17ca67a59a233e5b8ae1bb" style="width: 100.0%; height: 100.0%;"><b>운곡초등학교</b><br>지역: 김천시<br>학교급: 초<br>교원수: 56명<br>학생수: 844명<br>교원1인당학생수: 15.1명<br><b>부족위험확률: 71%</b></div>`)[0];
+                popup_d25aa6fcc1752bb28cb402f8b806408c.setContent(html_80dd76e47d17ca67a59a233e5b8ae1bb);
+            
+        
+
+        marker_0ad8151088b487ab5f42c13c5a914d7a.bindPopup(popup_d25aa6fcc1752bb28cb402f8b806408c)
+        ;
+
+        
+    
+    
+            marker_0ad8151088b487ab5f42c13c5a914d7a.bindTooltip(
+                `<div>
+                     운곡초등학교 (71%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0ad8151088b487ab5f42c13c5a914d7a.setIcon(icon_192a71805865cf1f85619d52b5ca9471);
+            
+    
+            var marker_d8b4d83fa650a0f3ecaec2152b9e70a6 = L.marker(
+                [36.61330592424931, 128.713559578624],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_c7c11e649a6849c19e6f6e7b9e87f8ce = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_74840bcb8015a244e3d7931957348495 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_9c4dd29d3f710e0b9002bf10972e3d00 = $(`<div id="html_9c4dd29d3f710e0b9002bf10972e3d00" style="width: 100.0%; height: 100.0%;"><b>안동송현초등학교</b><br>지역: 안동시<br>학교급: 초<br>교원수: 61명<br>학생수: 919명<br>교원1인당학생수: 15.1명<br><b>부족위험확률: 65%</b></div>`)[0];
+                popup_74840bcb8015a244e3d7931957348495.setContent(html_9c4dd29d3f710e0b9002bf10972e3d00);
+            
+        
+
+        marker_d8b4d83fa650a0f3ecaec2152b9e70a6.bindPopup(popup_74840bcb8015a244e3d7931957348495)
+        ;
+
+        
+    
+    
+            marker_d8b4d83fa650a0f3ecaec2152b9e70a6.bindTooltip(
+                `<div>
+                     안동송현초등학교 (65%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d8b4d83fa650a0f3ecaec2152b9e70a6.setIcon(icon_c7c11e649a6849c19e6f6e7b9e87f8ce);
+            
+    
+            var marker_44f1db751391edbb304407b289e8dab4 = L.marker(
+                [36.544260111727134, 128.70380880321082],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_63bc8f6bb0e493d38c0ac91d23e2ac63 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4a77b32db19448a1335c5f5f57a0cf35 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6478a02647cc135a3f9f3c122bd18e5a = $(`<div id="html_6478a02647cc135a3f9f3c122bd18e5a" style="width: 100.0%; height: 100.0%;"><b>안동용상초등학교</b><br>지역: 안동시<br>학교급: 초<br>교원수: 35명<br>학생수: 554명<br>교원1인당학생수: 15.8명<br><b>부족위험확률: 53%</b></div>`)[0];
+                popup_4a77b32db19448a1335c5f5f57a0cf35.setContent(html_6478a02647cc135a3f9f3c122bd18e5a);
+            
+        
+
+        marker_44f1db751391edbb304407b289e8dab4.bindPopup(popup_4a77b32db19448a1335c5f5f57a0cf35)
+        ;
+
+        
+    
+    
+            marker_44f1db751391edbb304407b289e8dab4.bindTooltip(
+                `<div>
+                     안동용상초등학교 (53%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_44f1db751391edbb304407b289e8dab4.setIcon(icon_63bc8f6bb0e493d38c0ac91d23e2ac63);
+            
+    
+            var marker_42dca7d167c2090d6bd2c53853c0cf08 = L.marker(
+                [36.004191074476054, 129.32729293595912],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_ae38c45c23a3b4ff46c9e5b7d2ac4ac2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ef45fa13fdbaa6a7db19bc54d7f3efa3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5388f39c59a2cf061cbcc192b9af35cb = $(`<div id="html_5388f39c59a2cf061cbcc192b9af35cb" style="width: 100.0%; height: 100.0%;"><b>포항제철초등학교</b><br>지역: 포항시 남구<br>학교급: 초<br>교원수: 55명<br>학생수: 966명<br>교원1인당학생수: 17.6명<br><b>부족위험확률: 52%</b></div>`)[0];
+                popup_ef45fa13fdbaa6a7db19bc54d7f3efa3.setContent(html_5388f39c59a2cf061cbcc192b9af35cb);
+            
+        
+
+        marker_42dca7d167c2090d6bd2c53853c0cf08.bindPopup(popup_ef45fa13fdbaa6a7db19bc54d7f3efa3)
+        ;
+
+        
+    
+    
+            marker_42dca7d167c2090d6bd2c53853c0cf08.bindTooltip(
+                `<div>
+                     포항제철초등학교 (52%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_42dca7d167c2090d6bd2c53853c0cf08.setIcon(icon_ae38c45c23a3b4ff46c9e5b7d2ac4ac2);
+            
+    
+            var marker_00e01ee8e34eca45bfe4102751d6ff09 = L.marker(
+                [35.9586761020953, 129.37905517597233],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_021ed2c4d74fc22fbbf55c9286618522 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb48960ed5b349fb3d0af0c0f5edcbf9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_aab837970a58945771c8eedf2c8b428b = $(`<div id="html_aab837970a58945771c8eedf2c8b428b" style="width: 100.0%; height: 100.0%;"><b>포항제철지곡초등학교</b><br>지역: 포항시 남구<br>학교급: 초<br>교원수: 65명<br>학생수: 1338명<br>교원1인당학생수: 20.6명<br><b>부족위험확률: 79%</b></div>`)[0];
+                popup_fb48960ed5b349fb3d0af0c0f5edcbf9.setContent(html_aab837970a58945771c8eedf2c8b428b);
+            
+        
+
+        marker_00e01ee8e34eca45bfe4102751d6ff09.bindPopup(popup_fb48960ed5b349fb3d0af0c0f5edcbf9)
+        ;
+
+        
+    
+    
+            marker_00e01ee8e34eca45bfe4102751d6ff09.bindTooltip(
+                `<div>
+                     포항제철지곡초등학교 (79%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_00e01ee8e34eca45bfe4102751d6ff09.setIcon(icon_021ed2c4d74fc22fbbf55c9286618522);
+            
+    
+            var marker_95faf0117544b8e30f23dd4ea532ffe1 = L.marker(
+                [35.94766986228383, 129.3858728696966],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_01c31548fa275d0396f5d0f0c6e22a25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ceee7904f41b31b9d86d4ad6c7e21ac9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c9bf7b83b0ac0d836caba4bde5b097c2 = $(`<div id="html_c9bf7b83b0ac0d836caba4bde5b097c2" style="width: 100.0%; height: 100.0%;"><b>효자초등학교</b><br>지역: 포항시 남구<br>학교급: 초<br>교원수: 65명<br>학생수: 1016명<br>교원1인당학생수: 15.6명<br><b>부족위험확률: 90%</b></div>`)[0];
+                popup_ceee7904f41b31b9d86d4ad6c7e21ac9.setContent(html_c9bf7b83b0ac0d836caba4bde5b097c2);
+            
+        
+
+        marker_95faf0117544b8e30f23dd4ea532ffe1.bindPopup(popup_ceee7904f41b31b9d86d4ad6c7e21ac9)
+        ;
+
+        
+    
+    
+            marker_95faf0117544b8e30f23dd4ea532ffe1.bindTooltip(
+                `<div>
+                     효자초등학교 (90%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_95faf0117544b8e30f23dd4ea532ffe1.setIcon(icon_01c31548fa275d0396f5d0f0c6e22a25);
+            
+    
+            var marker_3b9f1358ee2f73baa7cdc620688aa757 = L.marker(
+                [35.87053004359252, 128.74224204348928],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_58594e81235ab4db7ccab2fcd3ab41f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8dc1158eef369d8e8b684db65626cb8d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_0b10d5244bdb752b45e236a9a9a140af = $(`<div id="html_0b10d5244bdb752b45e236a9a9a140af" style="width: 100.0%; height: 100.0%;"><b>성암초등학교</b><br>지역: 경산시<br>학교급: 초<br>교원수: 99명<br>학생수: 1492명<br>교원1인당학생수: 15.1명<br><b>부족위험확률: 93%</b></div>`)[0];
+                popup_8dc1158eef369d8e8b684db65626cb8d.setContent(html_0b10d5244bdb752b45e236a9a9a140af);
+            
+        
+
+        marker_3b9f1358ee2f73baa7cdc620688aa757.bindPopup(popup_8dc1158eef369d8e8b684db65626cb8d)
+        ;
+
+        
+    
+    
+            marker_3b9f1358ee2f73baa7cdc620688aa757.bindTooltip(
+                `<div>
+                     성암초등학교 (93%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3b9f1358ee2f73baa7cdc620688aa757.setIcon(icon_58594e81235ab4db7ccab2fcd3ab41f6);
+            
+    
+            var marker_8e23e6daabaa4a1f336e1c3a48542e9a = L.marker(
+                [36.573525630136665, 128.75611833666608],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_953e00cfb40231d9a3b61f3cc198397d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_acce336f332ecffaaa7987d469e074da = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_0c183b25a1bb7af81866636c822a4f8d = $(`<div id="html_0c183b25a1bb7af81866636c822a4f8d" style="width: 100.0%; height: 100.0%;"><b>안동강남초등학교</b><br>지역: 안동시<br>학교급: 초<br>교원수: 41명<br>학생수: 638명<br>교원1인당학생수: 15.6명<br><b>부족위험확률: 77%</b></div>`)[0];
+                popup_acce336f332ecffaaa7987d469e074da.setContent(html_0c183b25a1bb7af81866636c822a4f8d);
+            
+        
+
+        marker_8e23e6daabaa4a1f336e1c3a48542e9a.bindPopup(popup_acce336f332ecffaaa7987d469e074da)
+        ;
+
+        
+    
+    
+            marker_8e23e6daabaa4a1f336e1c3a48542e9a.bindTooltip(
+                `<div>
+                     안동강남초등학교 (77%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8e23e6daabaa4a1f336e1c3a48542e9a.setIcon(icon_953e00cfb40231d9a3b61f3cc198397d);
+            
+    
+            var marker_a4dbbf02f59005b979de17341fc70c6a = L.marker(
+                [36.098459774667596, 128.3368624563131],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_072d147648c3560b1680953ce27b3985 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b08df6b01b6c076b97d0c84d56f404a0 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_247fe6f4e788a9b84da2951a98c48da9 = $(`<div id="html_247fe6f4e788a9b84da2951a98c48da9" style="width: 100.0%; height: 100.0%;"><b>도봉초등학교</b><br>지역: 구미시<br>학교급: 초<br>교원수: 42명<br>학생수: 654명<br>교원1인당학생수: 15.6명<br><b>부족위험확률: 87%</b></div>`)[0];
+                popup_b08df6b01b6c076b97d0c84d56f404a0.setContent(html_247fe6f4e788a9b84da2951a98c48da9);
+            
+        
+
+        marker_a4dbbf02f59005b979de17341fc70c6a.bindPopup(popup_b08df6b01b6c076b97d0c84d56f404a0)
+        ;
+
+        
+    
+    
+            marker_a4dbbf02f59005b979de17341fc70c6a.bindTooltip(
+                `<div>
+                     도봉초등학교 (87%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a4dbbf02f59005b979de17341fc70c6a.setIcon(icon_072d147648c3560b1680953ce27b3985);
+            
+    
+            var marker_97fb08d58ac733eaaff98ac5ea25957d = L.marker(
+                [36.07580124906369, 129.3208176785781],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_7d08f6a0ec365cb7def976da12a9d72c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_93d3580ccc90ae071456105ea1c63a39 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_211c4106bc95c61abe91eee537a9e38d = $(`<div id="html_211c4106bc95c61abe91eee537a9e38d" style="width: 100.0%; height: 100.0%;"><b>포항장원초등학교</b><br>지역: 포항시 북구<br>학교급: 초<br>교원수: 48명<br>학생수: 747명<br>교원1인당학생수: 15.6명<br><b>부족위험확률: 57%</b></div>`)[0];
+                popup_93d3580ccc90ae071456105ea1c63a39.setContent(html_211c4106bc95c61abe91eee537a9e38d);
+            
+        
+
+        marker_97fb08d58ac733eaaff98ac5ea25957d.bindPopup(popup_93d3580ccc90ae071456105ea1c63a39)
+        ;
+
+        
+    
+    
+            marker_97fb08d58ac733eaaff98ac5ea25957d.bindTooltip(
+                `<div>
+                     포항장원초등학교 (57%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_97fb08d58ac733eaaff98ac5ea25957d.setIcon(icon_7d08f6a0ec365cb7def976da12a9d72c);
+            
+    
+            var marker_e32b4c8c590337d5045a89fefd2860c4 = L.marker(
+                [35.96016995535963, 129.3362825542334],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_3a026094f9ba0e382447a85da3cfb095 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a3c303a4084fe9f1c84dcb4a5678d458 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_63881a9e11de8a3a9ae6cac58510e38c = $(`<div id="html_63881a9e11de8a3a9ae6cac58510e38c" style="width: 100.0%; height: 100.0%;"><b>대이초등학교</b><br>지역: 포항시 남구<br>학교급: 초<br>교원수: 19명<br>학생수: 288명<br>교원1인당학생수: 15.2명<br><b>부족위험확률: 59%</b></div>`)[0];
+                popup_a3c303a4084fe9f1c84dcb4a5678d458.setContent(html_63881a9e11de8a3a9ae6cac58510e38c);
+            
+        
+
+        marker_e32b4c8c590337d5045a89fefd2860c4.bindPopup(popup_a3c303a4084fe9f1c84dcb4a5678d458)
+        ;
+
+        
+    
+    
+            marker_e32b4c8c590337d5045a89fefd2860c4.bindTooltip(
+                `<div>
+                     대이초등학교 (59%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e32b4c8c590337d5045a89fefd2860c4.setIcon(icon_3a026094f9ba0e382447a85da3cfb095);
+            
+    
+            var marker_3d2dd64691bccdf7798fb3b88bd759b5 = L.marker(
+                [35.98875669531588, 129.32507550499676],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_d7eb52cb66ab0117fc2ec10f76c04995 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ededc2aee613b32982d658ae2bfc086b = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_059075aae8f297eeae6fb257d14885b9 = $(`<div id="html_059075aae8f297eeae6fb257d14885b9" style="width: 100.0%; height: 100.0%;"><b>포항송곡초등학교</b><br>지역: 포항시 북구<br>학교급: 초<br>교원수: 65명<br>학생수: 1014명<br>교원1인당학생수: 15.6명<br><b>부족위험확률: 96%</b></div>`)[0];
+                popup_ededc2aee613b32982d658ae2bfc086b.setContent(html_059075aae8f297eeae6fb257d14885b9);
+            
+        
+
+        marker_3d2dd64691bccdf7798fb3b88bd759b5.bindPopup(popup_ededc2aee613b32982d658ae2bfc086b)
+        ;
+
+        
+    
+    
+            marker_3d2dd64691bccdf7798fb3b88bd759b5.bindTooltip(
+                `<div>
+                     포항송곡초등학교 (96%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3d2dd64691bccdf7798fb3b88bd759b5.setIcon(icon_d7eb52cb66ab0117fc2ec10f76c04995);
+            
+    
+            var marker_bf836558cea43e328c8c9dfae7c78356 = L.marker(
+                [36.17730017978518, 128.1454808260496],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_43498ab70f8233bd6f5dd017c320ce17 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7fd0c89c673a12cda6da1916d9b02c0 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_fa5d1f6419337d0b6f9e2416c99d253e = $(`<div id="html_fa5d1f6419337d0b6f9e2416c99d253e" style="width: 100.0%; height: 100.0%;"><b>율곡초등학교</b><br>지역: 김천시<br>학교급: 초<br>교원수: 72명<br>학생수: 1032명<br>교원1인당학생수: 14.3명<br><b>부족위험확률: 32%</b></div>`)[0];
+                popup_a7fd0c89c673a12cda6da1916d9b02c0.setContent(html_fa5d1f6419337d0b6f9e2416c99d253e);
+            
+        
+
+        marker_bf836558cea43e328c8c9dfae7c78356.bindPopup(popup_a7fd0c89c673a12cda6da1916d9b02c0)
+        ;
+
+        
+    
+    
+            marker_bf836558cea43e328c8c9dfae7c78356.bindTooltip(
+                `<div>
+                     율곡초등학교 (32%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bf836558cea43e328c8c9dfae7c78356.setIcon(icon_43498ab70f8233bd6f5dd017c320ce17);
+            
+    
+            var marker_e07848e7f640f524a1dc707813512510 = L.marker(
+                [36.11450238776549, 128.39355132166708],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_a6febcf002d1a0346cbf0ef65e312571 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_845d70f4683580f1b5e18f52a5b23013 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_7ebd229fa6dcbea64f0c132b7f1a78d3 = $(`<div id="html_7ebd229fa6dcbea64f0c132b7f1a78d3" style="width: 100.0%; height: 100.0%;"><b>해마루초등학교</b><br>지역: 구미시<br>학교급: 초<br>교원수: 98명<br>학생수: 1546명<br>교원1인당학생수: 15.8명<br><b>부족위험확률: 93%</b></div>`)[0];
+                popup_845d70f4683580f1b5e18f52a5b23013.setContent(html_7ebd229fa6dcbea64f0c132b7f1a78d3);
+            
+        
+
+        marker_e07848e7f640f524a1dc707813512510.bindPopup(popup_845d70f4683580f1b5e18f52a5b23013)
+        ;
+
+        
+    
+    
+            marker_e07848e7f640f524a1dc707813512510.bindTooltip(
+                `<div>
+                     해마루초등학교 (93%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e07848e7f640f524a1dc707813512510.setIcon(icon_a6febcf002d1a0346cbf0ef65e312571);
+            
+    
+            var marker_46fc2f6334543c5eb7c55fec0b4565e7 = L.marker(
+                [35.82842040433448, 128.7573295470957],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_face3a9e1b4ddd815dd9f0389ceafb5c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a9ad10bce66b8850d47a34b40f700e5c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2f063e8b465a68d32a2916a0a9e7d4d4 = $(`<div id="html_2f063e8b465a68d32a2916a0a9e7d4d4" style="width: 100.0%; height: 100.0%;"><b>삼성현초등학교</b><br>지역: 경산시<br>학교급: 초<br>교원수: 57명<br>학생수: 878명<br>교원1인당학생수: 15.4명<br><b>부족위험확률: 71%</b></div>`)[0];
+                popup_a9ad10bce66b8850d47a34b40f700e5c.setContent(html_2f063e8b465a68d32a2916a0a9e7d4d4);
+            
+        
+
+        marker_46fc2f6334543c5eb7c55fec0b4565e7.bindPopup(popup_a9ad10bce66b8850d47a34b40f700e5c)
+        ;
+
+        
+    
+    
+            marker_46fc2f6334543c5eb7c55fec0b4565e7.bindTooltip(
+                `<div>
+                     삼성현초등학교 (71%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_46fc2f6334543c5eb7c55fec0b4565e7.setIcon(icon_face3a9e1b4ddd815dd9f0389ceafb5c);
+            
+    
+            var marker_2d5523f0dc3126e2d36793e085fe5b82 = L.marker(
+                [36.78697184589378, 128.66184251398528],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_4d3a756d3945e7df77a99078bd0d9198 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b1d49cdf204abf7a573a11d43bd242ba = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_8bba05b692f81a8d81563f85055a9529 = $(`<div id="html_8bba05b692f81a8d81563f85055a9529" style="width: 100.0%; height: 100.0%;"><b>영주가흥초등학교</b><br>지역: 영주시<br>학교급: 초<br>교원수: 70명<br>학생수: 1030명<br>교원1인당학생수: 14.7명<br><b>부족위험확률: 45%</b></div>`)[0];
+                popup_b1d49cdf204abf7a573a11d43bd242ba.setContent(html_8bba05b692f81a8d81563f85055a9529);
+            
+        
+
+        marker_2d5523f0dc3126e2d36793e085fe5b82.bindPopup(popup_b1d49cdf204abf7a573a11d43bd242ba)
+        ;
+
+        
+    
+    
+            marker_2d5523f0dc3126e2d36793e085fe5b82.bindTooltip(
+                `<div>
+                     영주가흥초등학교 (45%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2d5523f0dc3126e2d36793e085fe5b82.setIcon(icon_4d3a756d3945e7df77a99078bd0d9198);
+            
+    
+            var marker_b0ed00a0270896dd4ff54c708f8d80be = L.marker(
+                [36.07774641845801, 128.35387567099664],
+                {
+}
+            ).addTo(map_9cdf133b41ef8e348de980b51be9ed2d);
+        
+    
+            var icon_df8096d503fda0c8b5e2b7a3d30de561 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3fb2185e08766f9aff36f0763388f632 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_7b96c1e7af4131175788f0e4dfd012e6 = $(`<div id="html_7b96c1e7af4131175788f0e4dfd012e6" style="width: 100.0%; height: 100.0%;"><b>구미신당초등학교</b><br>지역: 구미시<br>학교급: 초<br>교원수: 101명<br>학생수: 1406명<br>교원1인당학생수: 13.9명<br><b>부족위험확률: 33%</b></div>`)[0];
+                popup_3fb2185e08766f9aff36f0763388f632.setContent(html_7b96c1e7af4131175788f0e4dfd012e6);
+            
+        
+
+        marker_b0ed00a0270896dd4ff54c708f8d80be.bindPopup(popup_3fb2185e08766f9aff36f0763388f632)
+        ;
+
+        
+    
+    
+            marker_b0ed00a0270896dd4ff54c708f8d80be.bindTooltip(
+                `<div>
+                     구미신당초등학교 (33%)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b0ed00a0270896dd4ff54c708f8d80be.setIcon(icon_df8096d503fda0c8b5e2b7a3d30de561);
+            
+</script>
+</html>
